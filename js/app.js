@@ -1124,7 +1124,7 @@ function escapeHtml(s) {
    deploy appears on the next load without changing any version number. */
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("sw.js").catch(() => {
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => {
       /* offline support is optional */
     });
   });

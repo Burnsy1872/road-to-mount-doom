@@ -58,7 +58,10 @@ self.addEventListener("fetch", (event) => {
   }
 
   event.respondWith(
-    fetch(req)
+    /* GitHub Pages allows 10 minutes of HTTP caching, and an installed app
+       can sit on a stale script for that whole window. Revalidating every
+       same-origin request means a deploy shows up on the next load instead. */
+    fetch(req, { cache: "no-cache" })
       .then((res) => {
         if (res.ok) {
           const copy = res.clone();
