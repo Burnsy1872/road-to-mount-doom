@@ -20,6 +20,7 @@ Requires Pillow (`pip install pillow`), which is not needed to run the site.
 from __future__ import annotations
 
 import argparse
+import glob
 import re
 import sys
 from pathlib import Path
@@ -31,6 +32,30 @@ except ImportError:  # pragma: no cover - only hit when Pillow is absent
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_OUT_DIR = ROOT / "assets" / "oaths"
+IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp"}
+
+
+def expand_inputs(patterns: list[str]) -> list[Path]:
+    """Accept file names, shell wildcards and folders; drop duplicates."""
+    found: list[Path] = []
+    for raw in patterns:
+        path = Path(raw).expanduser()
+        if path.is_dir():
+            hits = sorted(
+                p for p in path.iterdir() if p.suffix.lower() in IMAGE_SUFFIXES
+            )
+        else:
+            hits = sorted(Path(p) for p in glob.glob(str(path)))
+        found.extend(hits or [path])
+
+    unique: list[Path] = []
+    seen: set[Path] = set()
+    for p in found:
+        key = p.resolve()
+        if key not in seen:
+            seen.add(key)
+            unique.append(p)
+    return unique
 
 
 def human_size(num_bytes: int) -> str:
@@ -110,10 +135,10 @@ def main() -> None:
 
     out_dir = Path(args.out_dir).expanduser()
     prefix = f"{slug(args.prefix)}-" if args.prefix else ""
+    inputs = expand_inputs(args.inputs)
 
-    print(f"Converting {len(args.inputs)} image(s) to WebP:")
-    written = [convert(Path(p).expanduser(), out_dir, args.width, args.quality, prefix)
-               for p in args.inputs]
+    print(f"Converting {len(inputs)} image(s) to WebP:")
+    written = [convert(p, out_dir, args.width, args.quality, prefix) for p in inputs]
     done = [w for w in written if w]
     if not done:
         sys.exit("Nothing was written.")

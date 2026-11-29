@@ -220,7 +220,8 @@ To change the month:
    ```
 
    It writes `assets/oaths/2026-12-<name>.webp`, scaled to 1600 px wide and
-   named URL-safely. (Needs `pip install pillow` once; it is only a helper —
+   named URL-safely. It accepts a folder or a wildcard, and converts every
+   PNG/JPEG inside. (Needs `pip install pillow` once; it is only a helper —
    the site itself has no dependencies.) You can also drop prepared `.webp`
    files straight into `assets/oaths/` by hand.
 2. Copy `<month>.json` out as a new block in `data/oaths.json`, update the key,
