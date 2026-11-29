@@ -9,8 +9,8 @@
     "wheel": {
       "title": "The Ride to Rohan",
       "goal_km": 200,
-      "image": "assets/oaths/2026-11-rohan.webp",
-      "alt": "Illustration of the road from Amon Hen, through Fangorn and Edoras, to Helm's Deep and Isengard"
+      "image": "assets/oaths/2026-11-rohan-ride.webp",
+      "alt": "Illustration of Aragorn, Legolas and Gimli riding from Amon Hen, through Rohan, to Helm's Deep and Isengard"
     }
   }
 }

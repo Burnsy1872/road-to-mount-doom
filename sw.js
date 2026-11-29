@@ -19,7 +19,7 @@ const SHELL = [
   "./assets/map.webp",
   "./assets/map.jpg",
   "./assets/oaths/2026-11-rivendell.webp",
-  "./assets/oaths/2026-11-rohan.webp",
+  "./assets/oaths/2026-11-rohan-ride.webp",
   "./assets/icon.svg",
   "./assets/icon-192.png",
   "./assets/icon-512.png",
