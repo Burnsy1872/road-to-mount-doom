@@ -4,8 +4,8 @@ A personal training ledger with a Middle-earth frame: every run and every ride
 counted against the 2,863 km road from Hobbiton to the fires of Orodruin.
 
 Static HTML, hand-written CSS, vanilla JavaScript. No build step, no framework,
-no dependencies. Python is used only to pull activities from Strava and write a
-single JSON file.
+no dependencies. Python is used only to pull activities from Strava, write a
+single JSON file, and optionally prepare the oath illustrations.
 
 ```
 .
@@ -32,6 +32,7 @@ single JSON file.
 └── scripts/
     ├── update_strava.py       builds data/data.json from the API
     ├── import_strava_csv.py   builds it from a bulk export (no credentials)
+    ├── make_oath_image.py     converts oath art to web-sized WebP
     └── authorize_strava.py    one-time: gets a refresh token
 ```
 
@@ -211,7 +212,17 @@ keyed `YYYY-MM`, with a `foot` and a `wheel` target:
 
 To change the month:
 
-1. Save the two graphics in `assets/oaths/`, named after the month.
+1. Save the two graphics somewhere convenient (e.g. Downloads), then convert
+   them to WebP with the helper:
+
+   ```powershell
+   python scripts/make_oath_image.py "$env:USERPROFILE\Downloads\*.png" --prefix 2026-12
+   ```
+
+   It writes `assets/oaths/2026-12-<name>.webp`, scaled to 1600 px wide and
+   named URL-safely. (Needs `pip install pillow` once; it is only a helper —
+   the site itself has no dependencies.) You can also drop prepared `.webp`
+   files straight into `assets/oaths/` by hand.
 2. Copy `<month>.json` out as a new block in `data/oaths.json`, update the key,
    and edit `title`, `goal_km`, `image` and `alt`.
 3. Commit. The Strava workflow only rewrites `data/data.json`, so this file is
