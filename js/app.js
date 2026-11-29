@@ -19,6 +19,9 @@ const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+let oathDialogReady = false;
+let oathDialogTrigger = null;
+
 const num = (v, dec = 0) =>
   new Intl.NumberFormat("en-GB", {
     minimumFractionDigits: dec,
@@ -35,6 +38,9 @@ function parseDate(value) {
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
                 "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+const MONTHS_LONG = ["January", "February", "March", "April", "May", "June",
+                     "July", "August", "September", "October", "November", "December"];
 
 function fmtDate(d, withYear = false) {
   if (!d) return "";
@@ -69,21 +75,22 @@ document.documentElement.classList.add("js");
 init();
 
 async function init() {
-  let data;
+  let data, oathConfig;
   try {
-    data = await loadData();
+    [data, oathConfig] = await Promise.all([loadData(), loadOaths()]);
   } catch (err) {
     showError(err);
     return;
   }
 
   try {
+    initOathDialog();
     renderJourney(data);
     renderQuote(data);
     renderMap(data);
     renderStats(data);
     renderBalance(data);
-    renderQuests(data);
+    renderQuests(data, oathConfig);
     renderChart(data.weeks || []);
     renderRecords(data.records || []);
     renderFeed(data.activities || []);
@@ -100,6 +107,20 @@ async function loadData() {
   const res = await fetch("data/data.json", { cache: "no-cache" });
   if (!res.ok) throw new Error(`Could not load data/data.json (HTTP ${res.status}).`);
   return res.json();
+}
+
+/** The oath name, target and art for each month live in data/oaths.json.
+    Optional: a missing file or month simply falls back to the defaults
+    below, and no art button is shown. */
+async function loadOaths() {
+  try {
+    const res = await fetch("data/oaths.json", { cache: "no-cache" });
+    if (!res.ok) return {};
+    const config = await res.json();
+    return config && typeof config === "object" ? config : {};
+  } catch {
+    return {};
+  }
 }
 
 function showError(err) {
@@ -431,7 +452,7 @@ function lastOfMonth(d) {
   return new Date(d.getFullYear(), d.getMonth() + 1, 0);
 }
 
-function renderQuests(data) {
+function renderQuests(data, oathConfig = {}) {
   const week = data.periods && data.periods.week;
   const month = data.periods && data.periods.month;
   if (!week && !month) { $("#quests").hidden = true; return; }
@@ -505,14 +526,28 @@ function renderQuests(data) {
       : "";
 
     const goals = (data.goals && data.goals.month) || {};
+    const monthKey = String(month.start || "").slice(0, 7);
+    const monthOaths = (oathConfig && oathConfig[monthKey]) || {};
     const oaths = [
       { id: "foot", title: "The Road to Rivendell", value: month.foot_km || 0,
         goal: goals.foot_km, unit: "km", accent: "var(--moss)",
         kept: "The oath is kept — every further kilometre is a gift." },
-      { id: "wheel", title: "The Ride to Rohan", value: month.wheel_km || 0,
+      { id: "wheel", title: "The Road of Rohan", value: month.wheel_km || 0,
         goal: goals.wheel_km, unit: "km", accent: "var(--amber)",
         kept: "The oath is kept — the Mark is within reach." },
-    ].filter((o) => o.goal > 0);
+    ].map((o) => {
+      const art = monthOaths[o.id] || {};
+      const goal = Number(art.goal_km);
+      return {
+        ...o,
+        title: typeof art.title === "string" && art.title.trim()
+          ? art.title.trim() : o.title,
+        goal: Number.isFinite(goal) && goal > 0 ? goal : o.goal,
+        image: typeof art.image === "string" && art.image.trim()
+          ? art.image.trim() : "",
+        alt: typeof art.alt === "string" && art.alt.trim() ? art.alt.trim() : "",
+      };
+    }).filter((o) => o.goal > 0);
 
     const grid = $("#oath-grid");
     grid.textContent = "";
@@ -530,19 +565,30 @@ function renderQuests(data) {
       const el = document.createElement("article");
       el.className = isKept ? "oath-card is-kept" : "oath-card";
       el.style.setProperty("--accent", o.accent);
+      const title = escapeHtml(o.title);
+      const canViewArt = isKept && Boolean(o.image) && oathDialogReady;
       el.innerHTML = `
         <div class="oath-top">
-          <h4 class="oath-title">${o.title}</h4>
+          <h4 class="oath-title">${title}</h4>
           <span class="oath-pct">${num(pct, 0)}%</span>
         </div>
         <p class="oath-figure"><b>${num(o.value, 1)}</b> <span>/ ${num(o.goal, 0)} ${o.unit} this month</span></p>
-        <div class="oath-track" role="progressbar" aria-label="${o.title}"
+        <div class="oath-track" role="progressbar" aria-label="${title}"
              aria-valuemin="0" aria-valuemax="${o.goal}" aria-valuenow="${o.value}"
              aria-valuetext="${num(o.value, 1)} of ${num(o.goal, 0)} ${o.unit}">
           <span class="oath-fill" style="width:${pct.toFixed(1)}%"></span>
         </div>
-        <p class="oath-note">${note}</p>`;
+        <p class="oath-note">${note}</p>
+        ${canViewArt ? `
+        <button class="oath-open" type="button" aria-haspopup="dialog">
+          <span class="oath-open-mark" aria-hidden="true">✦</span>
+          View the illustration
+        </button>` : ""}`;
       grid.appendChild(el);
+      if (canViewArt) {
+        const open = el.querySelector(".oath-open");
+        open.addEventListener("click", () => openOathDialog(o, start, open));
+      }
       if (isKept) {
         /* a slow sheen keeps a kept card alive on every visit */
         const glow = document.createElement("span");
@@ -562,6 +608,57 @@ function renderQuests(data) {
         : "";
     }
   }
+}
+
+/* A kept oath can open its illustration: a native <dialog>, so Esc, focus
+   handling and the backdrop come for free. The image is only fetched when
+   opened. */
+function initOathDialog() {
+  const dialog = $("#oath-dialog");
+  if (!dialog || typeof dialog.showModal !== "function") return;
+  oathDialogReady = true;
+
+  const close = $(".oath-dialog-close", dialog);
+  if (close) close.addEventListener("click", () => dialog.close("closed"));
+
+  dialog.addEventListener("click", (event) => {
+    /* a click on the backdrop lands on the dialog element itself */
+    if (event.target === dialog) dialog.close("dismissed");
+  });
+
+  dialog.addEventListener("close", () => {
+    document.body.classList.remove("dialog-open");
+    if (oathDialogTrigger && document.contains(oathDialogTrigger)) {
+      oathDialogTrigger.focus({ preventScroll: true });
+    }
+    oathDialogTrigger = null;
+  });
+}
+
+function openOathDialog(oath, monthStart, trigger) {
+  const dialog = $("#oath-dialog");
+  if (!dialog || !oathDialogReady || dialog.open) return;
+
+  const img = $("#oath-dialog-img", dialog);
+  const title = $("#oath-dialog-title", dialog);
+  const kicker = $("#oath-dialog-kicker", dialog);
+  const note = $("#oath-dialog-note", dialog);
+  const close = $(".oath-dialog-close", dialog);
+  if (!img || !title || !kicker || !note) return;
+
+  oathDialogTrigger = trigger || document.activeElement;
+  img.src = oath.image;
+  img.alt = oath.alt || `${oath.title}, the illustration for this month's oath`;
+  title.textContent = oath.title;
+  kicker.textContent = monthStart
+    ? `Oath kept · ${MONTHS_LONG[monthStart.getMonth()]} ${monthStart.getFullYear()}`
+    : "Oath kept";
+  note.textContent =
+    `${num(oath.value, 1)} of ${num(oath.goal, 0)} ${oath.unit} travelled — the road goes ever on.`;
+
+  document.body.classList.add("dialog-open");
+  dialog.showModal();
+  if (close) close.focus({ preventScroll: true });
 }
 
 /* A kept oath gets a gold seal in the card. The first time it is scrolled

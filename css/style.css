@@ -1277,6 +1277,177 @@ a:hover { color: var(--gold); }
   .oath-glow { display: none; }
 }
 
+/* ---------- a kept oath's illustration, opened on demand ---------- */
+
+.oath-open {
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  margin-top: 14px;
+  padding: 7px 16px 8px;
+  border: 1px solid var(--bronze-dark);
+  border-radius: 999px;
+  background: linear-gradient(160deg, var(--gold-light), var(--gold));
+  color: #3a2a12;
+  font-family: var(--font-display);
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow:
+    0 2px 8px -3px rgba(16, 12, 6, .55),
+    inset 0 1px 0 rgba(255, 248, 216, .55);
+  transition: transform 180ms var(--ease), box-shadow 180ms var(--ease), filter 180ms var(--ease);
+}
+.oath-open:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+  box-shadow:
+    0 4px 14px -4px rgba(16, 12, 6, .6),
+    0 0 18px -6px rgba(212, 175, 55, .9),
+    inset 0 1px 0 rgba(255, 248, 216, .6);
+}
+.oath-open:focus-visible {
+  outline: 2px solid var(--bronze-dark);
+  outline-offset: 3px;
+}
+.oath-open-mark {
+  font-size: .9em;
+  line-height: 1;
+  color: #8a5a12;
+}
+
+.oath-dialog {
+  width: min(1040px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 1px solid var(--gold);
+  border-radius: var(--radius);
+  background: linear-gradient(160deg, var(--parch-50), var(--parch-200));
+  color: var(--on-parch);
+  box-shadow:
+    0 40px 90px -30px rgba(0, 0, 0, .9),
+    0 0 0 1px rgba(212, 175, 55, .25),
+    0 0 60px -20px rgba(212, 175, 55, .55);
+  overflow: hidden;
+}
+.oath-dialog[open] {
+  animation: oath-dialog-in 260ms var(--ease) both;
+}
+.oath-dialog::backdrop {
+  background: rgba(10, 8, 4, .78);
+  backdrop-filter: blur(3px);
+}
+.oath-dialog[open]::backdrop {
+  animation: oath-backdrop-in 260ms ease both;
+}
+
+.oath-dialog-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 32px);
+}
+
+.oath-dialog-figure {
+  margin: 0;
+  background: var(--ink-900);
+}
+.oath-dialog-figure img {
+  width: 100%;
+  height: auto;
+  max-height: 62dvh;
+  object-fit: contain;
+}
+
+.oath-dialog-body {
+  padding: 18px clamp(18px, 3vw, 28px) 22px;
+  border-top: 1px solid rgba(139, 107, 74, .35);
+  background: linear-gradient(180deg, rgba(255, 248, 216, .5), transparent 70%);
+  overflow-y: auto;
+}
+.oath-dialog-kicker {
+  font-family: var(--font-display);
+  font-size: .68rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--bronze-dark);
+}
+.oath-dialog-title {
+  margin-top: 4px;
+  font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+  color: #4a3018;
+}
+.oath-dialog-note {
+  margin-top: 6px;
+  font-size: .92rem;
+  font-style: italic;
+  color: var(--on-parch-soft);
+}
+
+.oath-dialog-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid rgba(107, 74, 42, .5);
+  border-radius: 50%;
+  background: rgba(16, 12, 6, .62);
+  color: var(--parch-50);
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: background 160ms ease, color 160ms ease, transform 160ms ease;
+}
+.oath-dialog-close svg { width: 18px; height: 18px; }
+.oath-dialog-close:hover {
+  background: rgba(16, 12, 6, .88);
+  color: var(--gold-light);
+  transform: rotate(90deg);
+}
+.oath-dialog-close:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* the page behind the illustration stays put */
+html:has(.oath-dialog[open]),
+body.dialog-open { overflow: hidden; }
+
+@keyframes oath-dialog-in {
+  from { opacity: 0; transform: translateY(10px) scale(.985); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes oath-backdrop-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@media (max-width: 620px) {
+  .oath-dialog {
+    width: calc(100vw - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+  .oath-dialog-panel { max-height: calc(100dvh - 16px); }
+  .oath-dialog-figure img { max-height: 46dvh; }
+  .oath-dialog-body { padding: 14px 16px 18px; }
+  .oath-dialog-close { top: 8px; right: 8px; width: 34px; height: 34px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oath-dialog[open],
+  .oath-dialog[open]::backdrop { animation: none; }
+  .oath-open,
+  .oath-dialog-close { transition: none; }
+  .oath-dialog-close:hover { transform: none; }
+}
+
 /* ---------- feed ---------- */
 
 .journal-card {

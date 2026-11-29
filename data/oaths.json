@@ -1,0 +1,16 @@
+{
+  "2026-11": {
+    "foot": {
+      "title": "The Road to Rivendell",
+      "goal_km": 70,
+      "image": "assets/oaths/2026-11-rivendell.webp",
+      "alt": "Illustration of the road from the Shire, through Bree and the Midgewater Marshes, to Rivendell"
+    },
+    "wheel": {
+      "title": "The Road of Rohan",
+      "goal_km": 200,
+      "image": "assets/oaths/2026-11-rohan.webp",
+      "alt": "Illustration of the road from Amon Hen, through Fangorn and Edoras, to Helm's Deep and Isengard"
+    }
+  }
+}

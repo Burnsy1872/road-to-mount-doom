@@ -16,9 +16,12 @@ single JSON file.
 ├── js/
 │   ├── journey.js             route geometry + waypoints (map coordinates)
 │   └── app.js                 renders everything from data/data.json
-├── data/data.json             generated — the only source of numbers
+├── data/
+│   ├── data.json              generated — the only source of numbers
+│   └── oaths.json             monthly oath names, targets and art
 ├── assets/
 │   ├── map.webp / map.jpg     2000 px map (see licensing note)
+│   ├── oaths/                 one illustration per monthly oath
 │   ├── icon.svg               favicon / brand mark
 │   ├── icon-192.png            PWA icons
 │   ├── icon-512.png
@@ -141,9 +144,11 @@ Two things to update in `index.html` once you know the URL:
 
 ## How the data works
 
-`data/data.json` is the only place numbers live. The page has no totals written
-into the markup, so a failed update can never leave the site contradicting
-itself — the worst case is that everything shows yesterday's figures.
+`data/data.json` is the only place the page reads numbers from. (The monthly
+oath names and targets come from `data/oaths.json`, and the script copies those
+targets into `data.json` as `goals.month`.) The page has no totals written into
+the markup, so a failed update can never leave the site contradicting itself —
+the worst case is that everything shows yesterday's figures.
 
 ```jsonc
 {
@@ -172,14 +177,55 @@ figure. Remove `Walk`/`Hike` from `FOOT_TYPES` in the script if you want
 run-only totals.
 
 The weekly cards read `periods.week` (distance, ascent and moving time per
-sport); the monthly oaths read `periods.month` against the two targets in
-`goals.month`. Set `MONTHLY_FOOT_GOAL_KM` and `MONTHLY_WHEEL_GOAL_KM` at the top
-of the script, not in the HTML, so the page and the ledger can never disagree.
+sport); the monthly oaths read `periods.month`. Each month's oath name, distance
+target and illustration live in `data/oaths.json` — see below.
 
 The hero quote rotates by day of year through the `QUOTES` list in the same
 script. The journal picks one of the twelve run / twelve ride / three walk
 sentences in `js/app.js` from the activity id, so entries vary but stay stable
 between refreshes.
+
+## Changing the monthly oaths
+
+`data/oaths.json` is the single place for a month's oath. One entry per month,
+keyed `YYYY-MM`, with a `foot` and a `wheel` target:
+
+```json
+{
+  "2026-12": {
+    "foot": {
+      "title": "The Road to the Golden Hall",
+      "goal_km": 80,
+      "image": "assets/oaths/2026-12-edoras.webp",
+      "alt": "Short description of the illustration"
+    },
+    "wheel": {
+      "title": "The Ride to the Black Gate",
+      "goal_km": 220,
+      "image": "assets/oaths/2026-12-black-gate.webp",
+      "alt": "Short description of the illustration"
+    }
+  }
+}
+```
+
+To change the month:
+
+1. Save the two graphics in `assets/oaths/`, named after the month.
+2. Copy `<month>.json` out as a new block in `data/oaths.json`, update the key,
+   and edit `title`, `goal_km`, `image` and `alt`.
+3. Commit. The Strava workflow only rewrites `data/data.json`, so this file is
+   never touched.
+
+The names and targets also feed `data/data.json` (`goals.month`), so the card,
+the progress bar and the ledger can never disagree. If a month has no entry —
+or no `image` — the card falls back to its default title and target, and simply
+shows no "View the illustration" button. The button only appears once that oath
+is kept.
+
+Aim for roughly **16:9**, about **1600 px wide** and under **~450 KB** per image
+(WebP is ideal). Add any new files to the shell list in `sw.js` if they should
+be available offline.
 
 ### Two deliberate choices
 
@@ -204,6 +250,9 @@ Lighthouse scores 100 for accessibility and best practice. Worth preserving:
 - Map waymarks are `<button>`s with descriptive labels, so they are reachable by
   keyboard; the tooltip is `aria-hidden` to avoid duplicate announcements.
 - `prefers-reduced-motion` disables every transition and the count-up.
+- A kept oath's illustration opens in a native `<dialog>`: Esc and backdrop
+  clicks close it, focus returns to the button, and the page behind it stops
+  scrolling.
 - Text on parchment uses `#33271a` and `#6b4a2a` — both above 4.5:1.
 
 ## Licensing note on the map

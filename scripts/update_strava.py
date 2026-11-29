@@ -36,6 +36,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_PATH = ROOT / "data" / "data.json"
+OATHS_PATH = ROOT / "data" / "oaths.json"
 
 API = "https://www.strava.com/api/v3"
 TOKEN_URL = "https://www.strava.com/oauth/token"
@@ -46,6 +47,9 @@ GOAL_KM = 2863.0                     # Hobbiton → Mount Doom
 ATHLETE_NAME = ""                    # optional, shows nowhere yet
 
 # Monthly oaths: a distance target for each pair of legs, reset on the 1st.
+# data/oaths.json is the source of truth for each month (it also holds the
+# oath's name and art); these values are only the fallback for a month that
+# has no entry there yet.
 MONTHLY_FOOT_GOAL_KM = 70.0
 MONTHLY_WHEEL_GOAL_KM = 200.0
 
@@ -273,6 +277,35 @@ def monday_of(d: date) -> date:
 # aggregation
 # --------------------------------------------------------------------------
 
+def oath_goals(month_start: date) -> tuple[float, float]:
+    """Monthly targets from data/oaths.json, falling back to the constants."""
+    fallback = (MONTHLY_FOOT_GOAL_KM, MONTHLY_WHEEL_GOAL_KM)
+    try:
+        config = json.loads(OATHS_PATH.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return fallback
+    entry = None
+    if isinstance(config, dict):
+        entry = config.get(month_start.strftime("%Y-%m"))
+    if not isinstance(entry, dict):
+        return fallback
+
+    def target(oath_id: str, default: float) -> float:
+        art = entry.get(oath_id)
+        if not isinstance(art, dict):
+            return default
+        try:
+            value = float(art.get("goal_km"))
+        except (TypeError, ValueError):
+            return default
+        return value if value > 0 else default
+
+    return (
+        target("foot", MONTHLY_FOOT_GOAL_KM),
+        target("wheel", MONTHLY_WHEEL_GOAL_KM),
+    )
+
+
 def build_payload(activities: list[dict], source: str) -> dict:
     acts = [a for a in activities if a["sport"] in ("foot", "wheel")]
     acts.sort(key=lambda a: a["date"])
@@ -337,6 +370,7 @@ def build_payload(activities: list[dict], source: str) -> dict:
     streak = build_streak(acts)
     quote = QUOTES[today.timetuple().tm_yday % len(QUOTES)]
     active_days = len({a["date"] for a in acts})
+    foot_goal, wheel_goal = oath_goals(month_start)
 
     recent = [a for a in acts][-14:][::-1]
 
@@ -357,8 +391,8 @@ def build_payload(activities: list[dict], source: str) -> dict:
         "periods": {"week": week, "month": month},
         "goals": {
             "month": {
-                "foot_km": MONTHLY_FOOT_GOAL_KM,
-                "wheel_km": MONTHLY_WHEEL_GOAL_KM,
+                "foot_km": foot_goal,
+                "wheel_km": wheel_goal,
             },
         },
         "records": records,
