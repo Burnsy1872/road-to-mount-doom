@@ -532,7 +532,7 @@ function renderQuests(data, oathConfig = {}) {
       { id: "foot", title: "The Road to Rivendell", value: month.foot_km || 0,
         goal: goals.foot_km, unit: "km", accent: "var(--moss)",
         kept: "The oath is kept — every further kilometre is a gift." },
-      { id: "wheel", title: "The Road of Rohan", value: month.wheel_km || 0,
+      { id: "wheel", title: "The Ride to Rohan", value: month.wheel_km || 0,
         goal: goals.wheel_km, unit: "km", accent: "var(--amber)",
         kept: "The oath is kept — the Mark is within reach." },
     ].map((o) => {
