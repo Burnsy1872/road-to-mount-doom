@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T14:34:46+00:00",
+  "generated_at": "2026-12-03T15:47:17+00:00",
   "source": "strava",
   "athlete": {
     "name": ""
@@ -11,14 +11,14 @@
   "journey": {
     "start": "2026-11-17",
     "goal_km": 2863.0,
-    "km": 112.4
+    "km": 117.4
   },
   "totals": {
     "foot": {
-      "activities": 413,
-      "km": 2734.5,
-      "elev_m": 10378,
-      "time_s": 1006762
+      "activities": 414,
+      "km": 2739.5,
+      "elev_m": 10412,
+      "time_s": 1008475
     },
     "wheel": {
       "activities": 96,
@@ -27,26 +27,26 @@
       "time_s": 306638
     },
     "all": {
-      "activities": 509,
-      "km": 4828.1,
-      "elev_m": 27113,
-      "time_s": 1313400,
+      "activities": 510,
+      "km": 4833.1,
+      "elev_m": 27147,
+      "time_s": 1315113,
       "active_days": 490
     }
   },
   "periods": {
     "week": {
       "start": "2026-11-30",
-      "foot_km": 0.0,
+      "foot_km": 5.0,
       "wheel_km": 11.8,
-      "foot_elev_m": 0.0,
+      "foot_elev_m": 34.0,
       "wheel_elev_m": 205.0,
-      "foot_time_s": 0,
+      "foot_time_s": 1713,
       "wheel_time_s": 2579
     },
     "month": {
       "start": "2026-12-01",
-      "foot_km": 0.0,
+      "foot_km": 5.0,
       "wheel_km": 11.8
     }
   },
@@ -188,10 +188,10 @@
     },
     {
       "start": "2026-11-30",
-      "foot_km": 0.0,
+      "foot_km": 5.0,
       "wheel_km": 11.8,
-      "elev_m": 205,
-      "time_s": 2579
+      "elev_m": 239,
+      "time_s": 4292
     }
   ],
   "activities": [
@@ -204,6 +204,16 @@
       "km": 11.793,
       "elev_m": 205,
       "time_s": 2579
+    },
+    {
+      "id": 21215505076,
+      "name": "Afternoon Run",
+      "type": "Run",
+      "sport": "foot",
+      "date": "2026-12-03",
+      "km": 5.006,
+      "elev_m": 34,
+      "time_s": 1713
     },
     {
       "id": 21155823491,
@@ -324,16 +334,6 @@
       "km": 5.004,
       "elev_m": 34,
       "time_s": 1721
-    },
-    {
-      "id": 20976170271,
-      "name": "Zwift - Eggum Coastal in Video",
-      "type": "VirtualRide",
-      "sport": "wheel",
-      "date": "2026-11-13",
-      "km": 16.05,
-      "elev_m": 165,
-      "time_s": 1895
     }
   ]
 }
