@@ -18,13 +18,13 @@
       "title": "The Paths of the Dead",
       "goal_km": 100,
       "image": "assets/oaths/2026-12-run.webp",
-      "alt": "The Paths of the Dead is a haunted passage through the White Mountains in Middle-earth, featured in The Return of the King."
+      "alt": "Illustration of Aragorn, Legolas and Gimli at the Dark Door of the Paths of the Dead, as a host of glowing green ghosts emerges between two towering stone kings."
     },
     "wheel": {
       "title": "The Ride of the Rohirrim",
       "goal_km": 200,
       "image": "assets/oaths/2026-12-ride.webp",
-      "alt": "King Théoden leads approximately 6,000 mounted warriors from Rohan to Gondor, answering the call for aid as Minas Tirith comes under siege." 
+      "alt": "Illustration of the riders of Rohan charging across the plains beneath the White Mountains, green horse banners flying, with Minas Tirith ahead."
     }
   }
 }
