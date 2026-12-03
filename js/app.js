@@ -901,9 +901,9 @@ function renderRecords(records) {
 const RUN_LINES = [
   (km, m) => `A journey of ${km} km on foot, ascending ${m} m of rugged terrain.`,
   (km, m) => `The road goes ever on and on. ${km} km covered, with ${m} m of elevation conquered.`,
-  (km, m) => `A swift stride through the wilds! ${km} km travelled, scaling ${m} m of mountains.`,
+  (km, m) => `A swift stride through the wilds! ${km} km travelled, with ${m} m of climbing.`,
   (km, m) => `Not all those who wander are lost, but this one covered ${km} km and climbed ${m} m!`,
-  (km, m) => `Through shadow and light, ${km} km were walked and ${m} m of mountains scaled.`,
+  (km, m) => `Through shadow and light, ${km} km was walked and ${m} m of ascent gained.`,
   (km, m) => `A fellowship of one, marching ${km} km and conquering ${m} m of steep ascent.`,
   (km, m) => `The eagles may fly, but you ran ${km} km and climbed ${m} m on your own two feet!`,
   (km, m) => `From the Shire to the edge of the wild: ${km} km on foot, ${m} m of elevation gained.`,
@@ -919,12 +919,12 @@ const RIDE_LINES = [
   (km, m) => `Like a rider of Rohan, you covered ${km} km and climbed ${m} m of steep terrain.`,
   (km, m) => `The wind in your face and the road beneath you: ${km} km ridden, ${m} m climbed.`,
   (km, m) => `Faster than the horses of the Mark! ${km} km ridden, with ${m} m of elevation conquered.`,
-  (km, m) => `A great gallop across the plains: ${km} km covered, scaling ${m} m of mountains.`,
+  (km, m) => `A great gallop across the plains: ${km} km covered, with ${m} m of climbing.`,
   (km, m) => `The wheels turned and the road flew by: ${km} km travelled, ${m} m of ascent achieved.`,
   (km, m) => `Through the fields of Rohan and beyond: ${km} km on two wheels, ${m} m of elevation gained.`,
   (km, m) => `A swift journey on the wings of the wind: ${km} km ridden, ${m} m climbed.`,
   (km, m) => `The road called, and you answered on two wheels: ${km} km and ${m} m of elevation.`,
-  (km, m) => `No shadow could catch you today: ${km} km ridden and ${m} m of mountains scaled.`,
+  (km, m) => `No shadow could catch you today: ${km} km ridden and ${m} m of climbing gained.`,
   (km, m) => `A magnificent charge across Middle-earth: ${km} km covered, ${m} m of elevation conquered.`,
 ];
 
@@ -937,7 +937,7 @@ const WALK_LINES = [
 const FLAT_LINES = {
   foot: [
     (km) => `A flat ${km} km on foot, quick and steady.`,
-    (km) => `${km} km underfoot, with the road level and kind.`,
+    (km) => `${km} km on foot, with the road level and kind.`,
   ],
   wheel: [
     (km) => `${km} km on wheels, flat and fast.`,
