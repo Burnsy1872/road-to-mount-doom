@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T14:22:29+00:00",
+  "generated_at": "2026-12-05T23:28:47+00:00",
   "source": "strava",
   "athlete": {
     "name": ""
@@ -11,14 +11,14 @@
   "journey": {
     "start": "2026-11-17",
     "goal_km": 2863.0,
-    "km": 134.2
+    "km": 139.3
   },
   "totals": {
     "foot": {
-      "activities": 414,
-      "km": 2739.5,
-      "elev_m": 10412,
-      "time_s": 1008475
+      "activities": 415,
+      "km": 2744.5,
+      "elev_m": 10447,
+      "time_s": 1010350
     },
     "wheel": {
       "activities": 97,
@@ -27,26 +27,26 @@
       "time_s": 308685
     },
     "all": {
-      "activities": 511,
-      "km": 4849.9,
-      "elev_m": 27335,
-      "time_s": 1317160,
-      "active_days": 491
+      "activities": 512,
+      "km": 4854.9,
+      "elev_m": 27370,
+      "time_s": 1319035,
+      "active_days": 492
     }
   },
   "periods": {
     "week": {
       "start": "2026-11-30",
-      "foot_km": 5.0,
+      "foot_km": 10.0,
       "wheel_km": 28.6,
-      "foot_elev_m": 34.0,
+      "foot_elev_m": 69.0,
       "wheel_elev_m": 393.0,
-      "foot_time_s": 1713,
+      "foot_time_s": 3588,
       "wheel_time_s": 4626
     },
     "month": {
       "start": "2026-12-01",
-      "foot_km": 5.0,
+      "foot_km": 10.0,
       "wheel_km": 28.6
     }
   },
@@ -104,7 +104,7 @@
     }
   ],
   "streak": {
-    "current": 2,
+    "current": 3,
     "longest": 5,
     "longest_end": "2023-05-30"
   },
@@ -188,13 +188,23 @@
     },
     {
       "start": "2026-11-30",
-      "foot_km": 5.0,
+      "foot_km": 10.0,
       "wheel_km": 28.6,
-      "elev_m": 427,
-      "time_s": 6339
+      "elev_m": 462,
+      "time_s": 8214
     }
   ],
   "activities": [
+    {
+      "id": 21240546137,
+      "name": "Afternoon Run",
+      "type": "Run",
+      "sport": "foot",
+      "date": "2026-12-05",
+      "km": 5.006,
+      "elev_m": 35,
+      "time_s": 1875
+    },
     {
       "id": 21230153061,
       "name": "Zwift - Clarence Drive in Video",
@@ -324,16 +334,6 @@
       "km": 19.225,
       "elev_m": 103,
       "time_s": 2430
-    },
-    {
-      "id": 21000351863,
-      "name": "Zwift - Group Run: Group Run 10k  (D)",
-      "type": "VirtualRun",
-      "sport": "foot",
-      "date": "2026-11-15",
-      "km": 9.986,
-      "elev_m": 0,
-      "time_s": 3331
     }
   ]
 }
