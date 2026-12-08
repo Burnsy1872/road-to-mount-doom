@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-07T16:59:34+00:00",
+  "generated_at": "2026-12-08T05:48:46+00:00",
   "source": "strava",
   "athlete": {
     "name": ""
   },
   "quote": {
-    "text": "A wizard is never late, nor is he early, he arrives precisely when he means to.",
-    "author": "Gandalf"
+    "text": "Courage is found in unlikely places.",
+    "author": "Gildor"
   },
   "journey": {
     "start": "2026-11-17",
@@ -104,7 +104,7 @@
     }
   ],
   "streak": {
-    "current": 4,
+    "current": 0,
     "longest": 5,
     "longest_end": "2023-05-30"
   },
