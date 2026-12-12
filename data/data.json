@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T08:58:03+00:00",
+  "generated_at": "2026-12-12T20:45:05+00:00",
   "source": "strava",
   "athlete": {
     "name": ""
@@ -11,14 +11,14 @@
   "journey": {
     "start": "2026-11-17",
     "goal_km": 2863.0,
-    "km": 165.4
+    "km": 175.5
   },
   "totals": {
     "foot": {
-      "activities": 416,
-      "km": 2750.6,
+      "activities": 417,
+      "km": 2760.7,
       "elev_m": 10447,
-      "time_s": 1012544
+      "time_s": 1016074
     },
     "wheel": {
       "activities": 98,
@@ -27,26 +27,26 @@
       "time_s": 311057
     },
     "all": {
-      "activities": 514,
-      "km": 4881.1,
+      "activities": 515,
+      "km": 4891.2,
       "elev_m": 27476,
-      "time_s": 1323601,
-      "active_days": 494
+      "time_s": 1327131,
+      "active_days": 495
     }
   },
   "periods": {
     "week": {
       "start": "2026-12-07",
-      "foot_km": 6.1,
+      "foot_km": 16.1,
       "wheel_km": 0.0,
       "foot_elev_m": 0.0,
       "wheel_elev_m": 0.0,
-      "foot_time_s": 2194,
+      "foot_time_s": 5724,
       "wheel_time_s": 0
     },
     "month": {
       "start": "2026-12-01",
-      "foot_km": 16.1,
+      "foot_km": 26.2,
       "wheel_km": 48.7
     }
   },
@@ -104,7 +104,7 @@
     }
   ],
   "streak": {
-    "current": 1,
+    "current": 2,
     "longest": 5,
     "longest_end": "2023-05-30"
   },
@@ -188,13 +188,23 @@
     },
     {
       "start": "2026-12-07",
-      "foot_km": 6.1,
+      "foot_km": 16.1,
       "wheel_km": 0.0,
       "elev_m": 0,
-      "time_s": 2194
+      "time_s": 5724
     }
   ],
   "activities": [
+    {
+      "id": 21322019341,
+      "name": "Zwift - Surfin' Safari in Watopia",
+      "type": "VirtualRun",
+      "sport": "foot",
+      "date": "2026-12-12",
+      "km": 10.071,
+      "elev_m": 0,
+      "time_s": 3530
+    },
     {
       "id": 21309604335,
       "name": "Zwift - Surfin' Safari in Watopia",
@@ -324,16 +334,6 @@
       "km": 23.869,
       "elev_m": 403,
       "time_s": 5078
-    },
-    {
-      "id": 21032698811,
-      "name": "Morning Run",
-      "type": "Run",
-      "sport": "foot",
-      "date": "2026-11-18",
-      "km": 5.006,
-      "elev_m": 41,
-      "time_s": 1742
     }
   ]
 }
