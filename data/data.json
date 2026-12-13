@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T07:04:54+00:00",
+  "generated_at": "2026-12-13T19:56:02+00:00",
   "source": "strava",
   "athlete": {
     "name": ""
@@ -11,7 +11,7 @@
   "journey": {
     "start": "2026-11-17",
     "goal_km": 2863.0,
-    "km": 175.5
+    "km": 205.6
   },
   "totals": {
     "foot": {
@@ -21,33 +21,33 @@
       "time_s": 1016074
     },
     "wheel": {
-      "activities": 98,
-      "km": 2130.5,
-      "elev_m": 17029,
-      "time_s": 311057
+      "activities": 99,
+      "km": 2160.6,
+      "elev_m": 17271,
+      "time_s": 314756
     },
     "all": {
-      "activities": 515,
-      "km": 4891.2,
-      "elev_m": 27476,
-      "time_s": 1327131,
-      "active_days": 495
+      "activities": 516,
+      "km": 4921.3,
+      "elev_m": 27718,
+      "time_s": 1330830,
+      "active_days": 496
     }
   },
   "periods": {
     "week": {
       "start": "2026-12-07",
       "foot_km": 16.1,
-      "wheel_km": 0.0,
+      "wheel_km": 30.2,
       "foot_elev_m": 0.0,
-      "wheel_elev_m": 0.0,
+      "wheel_elev_m": 242.0,
       "foot_time_s": 5724,
-      "wheel_time_s": 0
+      "wheel_time_s": 3699
     },
     "month": {
       "start": "2026-12-01",
       "foot_km": 26.2,
-      "wheel_km": 48.7
+      "wheel_km": 78.8
     }
   },
   "goals": {
@@ -104,7 +104,7 @@
     }
   ],
   "streak": {
-    "current": 2,
+    "current": 3,
     "longest": 5,
     "longest_end": "2023-05-30"
   },
@@ -189,12 +189,22 @@
     {
       "start": "2026-12-07",
       "foot_km": 16.1,
-      "wheel_km": 0.0,
-      "elev_m": 0,
-      "time_s": 5724
+      "wheel_km": 30.2,
+      "elev_m": 242,
+      "time_s": 9423
     }
   ],
   "activities": [
+    {
+      "id": 21335731934,
+      "name": "Zwift - The Midnight Sun Road in Video",
+      "type": "VirtualRide",
+      "sport": "wheel",
+      "date": "2026-12-13",
+      "km": 30.164,
+      "elev_m": 242,
+      "time_s": 3699
+    },
     {
       "id": 21322019341,
       "name": "Zwift - Surfin' Safari in Watopia",
@@ -324,16 +334,6 @@
       "km": 6.063,
       "elev_m": 64,
       "time_s": 2311
-    },
-    {
-      "id": 21047671269,
-      "name": "Afternoon Ride",
-      "type": "Ride",
-      "sport": "wheel",
-      "date": "2026-11-19",
-      "km": 23.869,
-      "elev_m": 403,
-      "time_s": 5078
     }
   ]
 }
