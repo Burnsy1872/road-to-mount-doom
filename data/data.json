@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T07:12:26+00:00",
+  "generated_at": "2026-12-14T22:39:35+00:00",
   "source": "strava",
   "athlete": {
     "name": ""
@@ -11,14 +11,14 @@
   "journey": {
     "start": "2026-11-17",
     "goal_km": 2863.0,
-    "km": 205.6
+    "km": 210.7
   },
   "totals": {
     "foot": {
-      "activities": 417,
-      "km": 2760.7,
+      "activities": 418,
+      "km": 2765.7,
       "elev_m": 10447,
-      "time_s": 1016074
+      "time_s": 1017747
     },
     "wheel": {
       "activities": 99,
@@ -27,26 +27,26 @@
       "time_s": 314756
     },
     "all": {
-      "activities": 516,
-      "km": 4921.3,
+      "activities": 517,
+      "km": 4926.3,
       "elev_m": 27718,
-      "time_s": 1330830,
-      "active_days": 496
+      "time_s": 1332503,
+      "active_days": 497
     }
   },
   "periods": {
     "week": {
       "start": "2026-12-14",
-      "foot_km": 0.0,
+      "foot_km": 5.1,
       "wheel_km": 0.0,
       "foot_elev_m": 0.0,
       "wheel_elev_m": 0.0,
-      "foot_time_s": 0,
+      "foot_time_s": 1673,
       "wheel_time_s": 0
     },
     "month": {
       "start": "2026-12-01",
-      "foot_km": 26.2,
+      "foot_km": 31.2,
       "wheel_km": 78.8
     }
   },
@@ -104,7 +104,7 @@
     }
   ],
   "streak": {
-    "current": 3,
+    "current": 4,
     "longest": 5,
     "longest_end": "2023-05-30"
   },
@@ -188,13 +188,23 @@
     },
     {
       "start": "2026-12-14",
-      "foot_km": 0.0,
+      "foot_km": 5.1,
       "wheel_km": 0.0,
       "elev_m": 0,
-      "time_s": 0
+      "time_s": 1673
     }
   ],
   "activities": [
+    {
+      "id": 21343427096,
+      "name": "Zwift - Lightning Lap Run in Watopia",
+      "type": "VirtualRun",
+      "sport": "foot",
+      "date": "2026-12-14",
+      "km": 5.051,
+      "elev_m": 0,
+      "time_s": 1673
+    },
     {
       "id": 21335731934,
       "name": "Zwift - The Midnight Sun Road in Video",
@@ -324,16 +334,6 @@
       "km": 31.287,
       "elev_m": 222,
       "time_s": 3376
-    },
-    {
-      "id": 21072904907,
-      "name": "Afternoon Run",
-      "type": "Run",
-      "sport": "foot",
-      "date": "2026-11-21",
-      "km": 6.063,
-      "elev_m": 64,
-      "time_s": 2311
     }
   ]
 }
