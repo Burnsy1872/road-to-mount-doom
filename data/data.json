@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-13T19:56:02+00:00",
+  "generated_at": "2026-12-14T07:12:26+00:00",
   "source": "strava",
   "athlete": {
     "name": ""
   },
   "quote": {
-    "text": "I am no man!",
-    "author": "Éowyn"
+    "text": "For Frodo.",
+    "author": "Samwise Gamgee"
   },
   "journey": {
     "start": "2026-11-17",
@@ -36,13 +36,13 @@
   },
   "periods": {
     "week": {
-      "start": "2026-12-07",
-      "foot_km": 16.1,
-      "wheel_km": 30.2,
+      "start": "2026-12-14",
+      "foot_km": 0.0,
+      "wheel_km": 0.0,
       "foot_elev_m": 0.0,
-      "wheel_elev_m": 242.0,
-      "foot_time_s": 5724,
-      "wheel_time_s": 3699
+      "wheel_elev_m": 0.0,
+      "foot_time_s": 0,
+      "wheel_time_s": 0
     },
     "month": {
       "start": "2026-12-01",
@@ -109,13 +109,6 @@
     "longest_end": "2023-05-30"
   },
   "weeks": [
-    {
-      "start": "2026-09-21",
-      "foot_km": 15.0,
-      "wheel_km": 28.1,
-      "elev_m": 130,
-      "time_s": 8647
-    },
     {
       "start": "2026-09-28",
       "foot_km": 14.1,
@@ -192,6 +185,13 @@
       "wheel_km": 30.2,
       "elev_m": 242,
       "time_s": 9423
+    },
+    {
+      "start": "2026-12-14",
+      "foot_km": 0.0,
+      "wheel_km": 0.0,
+      "elev_m": 0,
+      "time_s": 0
     }
   ],
   "activities": [
