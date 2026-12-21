@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-20T20:45:37+00:00",
+  "generated_at": "2026-12-21T12:58:42+00:00",
   "source": "strava",
   "athlete": {
     "name": ""
   },
   "quote": {
-    "text": "I will not say: do not weep; for not all tears are an evil.",
+    "text": "A wizard is never late, nor is he early, he arrives precisely when he means to.",
     "author": "Gandalf"
   },
   "journey": {
@@ -36,13 +36,13 @@
   },
   "periods": {
     "week": {
-      "start": "2026-12-14",
-      "foot_km": 10.3,
-      "wheel_km": 35.3,
-      "foot_elev_m": 49.0,
-      "wheel_elev_m": 18.0,
-      "foot_time_s": 3580,
-      "wheel_time_s": 4000
+      "start": "2026-12-21",
+      "foot_km": 0.0,
+      "wheel_km": 0.0,
+      "foot_elev_m": 0.0,
+      "wheel_elev_m": 0.0,
+      "foot_time_s": 0,
+      "wheel_time_s": 0
     },
     "month": {
       "start": "2026-12-01",
@@ -104,18 +104,11 @@
     }
   ],
   "streak": {
-    "current": 1,
+    "current": 0,
     "longest": 5,
     "longest_end": "2023-05-30"
   },
   "weeks": [
-    {
-      "start": "2026-09-28",
-      "foot_km": 14.1,
-      "wheel_km": 30.0,
-      "elev_m": 344,
-      "time_s": 8993
-    },
     {
       "start": "2026-10-05",
       "foot_km": 6.7,
@@ -192,6 +185,13 @@
       "wheel_km": 35.3,
       "elev_m": 67,
       "time_s": 7580
+    },
+    {
+      "start": "2026-12-21",
+      "foot_km": 0.0,
+      "wheel_km": 0.0,
+      "elev_m": 0,
+      "time_s": 0
     }
   ],
   "activities": [
