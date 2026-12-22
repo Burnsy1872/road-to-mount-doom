@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-21T23:49:17+00:00",
+  "generated_at": "2026-12-22T12:42:15+00:00",
   "source": "strava",
   "athlete": {
     "name": ""
   },
   "quote": {
-    "text": "A wizard is never late, nor is he early, he arrives precisely when he means to.",
-    "author": "Gandalf"
+    "text": "Courage is found in unlikely places.",
+    "author": "Gildor"
   },
   "journey": {
     "start": "2026-11-17",
     "goal_km": 2863.0,
-    "km": 251.2
+    "km": 257.7
   },
   "totals": {
     "foot": {
-      "activities": 419,
-      "km": 2770.9,
-      "elev_m": 10496,
-      "time_s": 1019654
+      "activities": 420,
+      "km": 2777.4,
+      "elev_m": 10542,
+      "time_s": 1022036
     },
     "wheel": {
       "activities": 100,
@@ -27,26 +27,26 @@
       "time_s": 318756
     },
     "all": {
-      "activities": 519,
-      "km": 4966.8,
-      "elev_m": 27785,
-      "time_s": 1338410,
-      "active_days": 498
+      "activities": 520,
+      "km": 4973.3,
+      "elev_m": 27831,
+      "time_s": 1340792,
+      "active_days": 499
     }
   },
   "periods": {
     "week": {
       "start": "2026-12-21",
-      "foot_km": 0.0,
+      "foot_km": 6.5,
       "wheel_km": 0.0,
-      "foot_elev_m": 0.0,
+      "foot_elev_m": 46.0,
       "wheel_elev_m": 0.0,
-      "foot_time_s": 0,
+      "foot_time_s": 2382,
       "wheel_time_s": 0
     },
     "month": {
       "start": "2026-12-01",
-      "foot_km": 36.4,
+      "foot_km": 42.9,
       "wheel_km": 114.1
     }
   },
@@ -104,7 +104,7 @@
     }
   ],
   "streak": {
-    "current": 0,
+    "current": 1,
     "longest": 5,
     "longest_end": "2023-05-30"
   },
@@ -188,13 +188,23 @@
     },
     {
       "start": "2026-12-21",
-      "foot_km": 0.0,
+      "foot_km": 6.5,
       "wheel_km": 0.0,
-      "elev_m": 0,
-      "time_s": 0
+      "elev_m": 46,
+      "time_s": 2382
     }
   ],
   "activities": [
+    {
+      "id": 21430477004,
+      "name": "Lunch Run",
+      "type": "Run",
+      "sport": "foot",
+      "date": "2026-12-22",
+      "km": 6.502,
+      "elev_m": 46,
+      "time_s": 2382
+    },
     {
       "id": 21396468114,
       "name": "Morning Run",
@@ -324,16 +334,6 @@
       "km": 6.333,
       "elev_m": 0,
       "time_s": 2393
-    },
-    {
-      "id": 21121617443,
-      "name": "Zwift - Temple Trek in Watopia",
-      "type": "VirtualRide",
-      "sport": "wheel",
-      "date": "2026-11-25",
-      "km": 10.518,
-      "elev_m": 43,
-      "time_s": 1278
     }
   ]
 }
