@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T12:19:14+00:00",
+  "generated_at": "2026-12-23T22:14:21+00:00",
   "source": "strava",
   "athlete": {
     "name": ""
@@ -11,14 +11,14 @@
   "journey": {
     "start": "2026-11-17",
     "goal_km": 2863.0,
-    "km": 257.7
+    "km": 262.7
   },
   "totals": {
     "foot": {
-      "activities": 420,
-      "km": 2777.4,
-      "elev_m": 10542,
-      "time_s": 1022036
+      "activities": 421,
+      "km": 2782.5,
+      "elev_m": 10588,
+      "time_s": 1023887
     },
     "wheel": {
       "activities": 100,
@@ -27,26 +27,26 @@
       "time_s": 318756
     },
     "all": {
-      "activities": 520,
-      "km": 4973.3,
-      "elev_m": 27831,
-      "time_s": 1340792,
-      "active_days": 499
+      "activities": 521,
+      "km": 4978.4,
+      "elev_m": 27877,
+      "time_s": 1342643,
+      "active_days": 500
     }
   },
   "periods": {
     "week": {
       "start": "2026-12-21",
-      "foot_km": 6.5,
+      "foot_km": 11.5,
       "wheel_km": 0.0,
-      "foot_elev_m": 46.0,
+      "foot_elev_m": 92.0,
       "wheel_elev_m": 0.0,
-      "foot_time_s": 2382,
+      "foot_time_s": 4233,
       "wheel_time_s": 0
     },
     "month": {
       "start": "2026-12-01",
-      "foot_km": 42.9,
+      "foot_km": 47.9,
       "wheel_km": 114.1
     }
   },
@@ -104,7 +104,7 @@
     }
   ],
   "streak": {
-    "current": 1,
+    "current": 2,
     "longest": 5,
     "longest_end": "2023-05-30"
   },
@@ -188,13 +188,23 @@
     },
     {
       "start": "2026-12-21",
-      "foot_km": 6.5,
+      "foot_km": 11.5,
       "wheel_km": 0.0,
-      "elev_m": 46,
-      "time_s": 2382
+      "elev_m": 92,
+      "time_s": 4233
     }
   ],
   "activities": [
+    {
+      "id": 21446845865,
+      "name": "Evening Run",
+      "type": "Run",
+      "sport": "foot",
+      "date": "2026-12-23",
+      "km": 5.008,
+      "elev_m": 46,
+      "time_s": 1851
+    },
     {
       "id": 21430477004,
       "name": "Lunch Run",
@@ -324,16 +334,6 @@
       "km": 12.54,
       "elev_m": 0,
       "time_s": 4772
-    },
-    {
-      "id": 21121261892,
-      "name": "Zwift - Seaside Sprint Run in Watopia",
-      "type": "VirtualRun",
-      "sport": "foot",
-      "date": "2026-11-25",
-      "km": 6.333,
-      "elev_m": 0,
-      "time_s": 2393
     }
   ]
 }
