@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T12:13:19+00:00",
+  "generated_at": "2026-12-25T22:12:14+00:00",
   "source": "strava",
   "athlete": {
     "name": ""
@@ -11,7 +11,7 @@
   "journey": {
     "start": "2026-11-17",
     "goal_km": 2863.0,
-    "km": 262.7
+    "km": 296.7
   },
   "totals": {
     "foot": {
@@ -21,33 +21,33 @@
       "time_s": 1023887
     },
     "wheel": {
-      "activities": 100,
-      "km": 2195.9,
-      "elev_m": 17289,
-      "time_s": 318756
+      "activities": 101,
+      "km": 2230.0,
+      "elev_m": 17548,
+      "time_s": 322366
     },
     "all": {
-      "activities": 521,
-      "km": 4978.4,
-      "elev_m": 27877,
-      "time_s": 1342643,
-      "active_days": 500
+      "activities": 522,
+      "km": 5012.5,
+      "elev_m": 28136,
+      "time_s": 1346253,
+      "active_days": 501
     }
   },
   "periods": {
     "week": {
       "start": "2026-12-21",
       "foot_km": 11.5,
-      "wheel_km": 0.0,
+      "wheel_km": 34.1,
       "foot_elev_m": 92.0,
-      "wheel_elev_m": 0.0,
+      "wheel_elev_m": 259.0,
       "foot_time_s": 4233,
-      "wheel_time_s": 0
+      "wheel_time_s": 3610
     },
     "month": {
       "start": "2026-12-01",
       "foot_km": 47.9,
-      "wheel_km": 114.1
+      "wheel_km": 148.2
     }
   },
   "goals": {
@@ -104,7 +104,7 @@
     }
   ],
   "streak": {
-    "current": 0,
+    "current": 1,
     "longest": 5,
     "longest_end": "2023-05-30"
   },
@@ -189,12 +189,22 @@
     {
       "start": "2026-12-21",
       "foot_km": 11.5,
-      "wheel_km": 0.0,
-      "elev_m": 92,
-      "time_s": 4233
+      "wheel_km": 34.1,
+      "elev_m": 351,
+      "time_s": 7843
     }
   ],
   "activities": [
+    {
+      "id": 21464074336,
+      "name": "Zwift - Group Ride: Eric Min Christmas Day Ride",
+      "type": "VirtualRide",
+      "sport": "wheel",
+      "date": "2026-12-25",
+      "km": 34.088,
+      "elev_m": 259,
+      "time_s": 3610
+    },
     {
       "id": 21446845865,
       "name": "Evening Run",
@@ -324,16 +334,6 @@
       "km": 5.006,
       "elev_m": 34,
       "time_s": 1713
-    },
-    {
-      "id": 21155823491,
-      "name": "Zwift - Mayan Bridge Loop in Watopia",
-      "type": "VirtualRun",
-      "sport": "foot",
-      "date": "2026-11-28",
-      "km": 12.54,
-      "elev_m": 0,
-      "time_s": 4772
     }
   ]
 }
