@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T11:41:11+00:00",
+  "generated_at": "2026-12-26T21:06:09+00:00",
   "source": "strava",
   "athlete": {
     "name": ""
@@ -11,14 +11,14 @@
   "journey": {
     "start": "2026-11-17",
     "goal_km": 2863.0,
-    "km": 296.7
+    "km": 306.8
   },
   "totals": {
     "foot": {
-      "activities": 421,
-      "km": 2782.5,
+      "activities": 422,
+      "km": 2792.5,
       "elev_m": 10588,
-      "time_s": 1023887
+      "time_s": 1027703
     },
     "wheel": {
       "activities": 101,
@@ -27,26 +27,26 @@
       "time_s": 322366
     },
     "all": {
-      "activities": 522,
-      "km": 5012.5,
+      "activities": 523,
+      "km": 5022.5,
       "elev_m": 28136,
-      "time_s": 1346253,
-      "active_days": 501
+      "time_s": 1350069,
+      "active_days": 502
     }
   },
   "periods": {
     "week": {
       "start": "2026-12-21",
-      "foot_km": 11.5,
+      "foot_km": 21.5,
       "wheel_km": 34.1,
       "foot_elev_m": 92.0,
       "wheel_elev_m": 259.0,
-      "foot_time_s": 4233,
+      "foot_time_s": 8049,
       "wheel_time_s": 3610
     },
     "month": {
       "start": "2026-12-01",
-      "foot_km": 47.9,
+      "foot_km": 57.9,
       "wheel_km": 148.2
     }
   },
@@ -104,7 +104,7 @@
     }
   ],
   "streak": {
-    "current": 1,
+    "current": 2,
     "longest": 5,
     "longest_end": "2023-05-30"
   },
@@ -188,13 +188,23 @@
     },
     {
       "start": "2026-12-21",
-      "foot_km": 11.5,
+      "foot_km": 21.5,
       "wheel_km": 34.1,
       "elev_m": 351,
-      "time_s": 7843
+      "time_s": 11659
     }
   ],
   "activities": [
+    {
+      "id": 21473817559,
+      "name": "10k Run",
+      "type": "VirtualRun",
+      "sport": "foot",
+      "date": "2026-12-26",
+      "km": 10.026,
+      "elev_m": 0,
+      "time_s": 3816
+    },
     {
       "id": 21464074336,
       "name": "Zwift - Group Ride: Eric Min Christmas Day Ride",
@@ -324,16 +334,6 @@
       "km": 11.793,
       "elev_m": 205,
       "time_s": 2579
-    },
-    {
-      "id": 21215505076,
-      "name": "Afternoon Run",
-      "type": "Run",
-      "sport": "foot",
-      "date": "2026-12-03",
-      "km": 5.006,
-      "elev_m": 34,
-      "time_s": 1713
     }
   ]
 }
