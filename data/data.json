@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T13:31:58+00:00",
+  "generated_at": "2026-12-29T22:51:49+00:00",
   "source": "strava",
   "athlete": {
     "name": ""
@@ -11,14 +11,14 @@
   "journey": {
     "start": "2026-11-17",
     "goal_km": 2863.0,
-    "km": 306.8
+    "km": 311.8
   },
   "totals": {
     "foot": {
-      "activities": 422,
-      "km": 2792.5,
+      "activities": 423,
+      "km": 2797.5,
       "elev_m": 10588,
-      "time_s": 1027703
+      "time_s": 1029232
     },
     "wheel": {
       "activities": 101,
@@ -27,26 +27,26 @@
       "time_s": 322366
     },
     "all": {
-      "activities": 523,
-      "km": 5022.5,
+      "activities": 524,
+      "km": 5027.5,
       "elev_m": 28136,
-      "time_s": 1350069,
-      "active_days": 502
+      "time_s": 1351598,
+      "active_days": 503
     }
   },
   "periods": {
     "week": {
       "start": "2026-12-28",
-      "foot_km": 0.0,
+      "foot_km": 5.1,
       "wheel_km": 0.0,
       "foot_elev_m": 0.0,
       "wheel_elev_m": 0.0,
-      "foot_time_s": 0,
+      "foot_time_s": 1529,
       "wheel_time_s": 0
     },
     "month": {
       "start": "2026-12-01",
-      "foot_km": 57.9,
+      "foot_km": 63.0,
       "wheel_km": 148.2
     }
   },
@@ -104,7 +104,7 @@
     }
   ],
   "streak": {
-    "current": 0,
+    "current": 1,
     "longest": 5,
     "longest_end": "2023-05-30"
   },
@@ -188,13 +188,23 @@
     },
     {
       "start": "2026-12-28",
-      "foot_km": 0.0,
+      "foot_km": 5.1,
       "wheel_km": 0.0,
       "elev_m": 0,
-      "time_s": 0
+      "time_s": 1529
     }
   ],
   "activities": [
+    {
+      "id": 21512436519,
+      "name": "Zwift - Lightning Lap Run in Watopia",
+      "type": "VirtualRun",
+      "sport": "foot",
+      "date": "2026-12-29",
+      "km": 5.055,
+      "elev_m": 0,
+      "time_s": 1529
+    },
     {
       "id": 21473817559,
       "name": "10k Run",
@@ -324,16 +334,6 @@
       "km": 16.827,
       "elev_m": 188,
       "time_s": 2047
-    },
-    {
-      "id": 21214229519,
-      "name": "Lunch Ride",
-      "type": "Ride",
-      "sport": "wheel",
-      "date": "2026-12-03",
-      "km": 11.793,
-      "elev_m": 205,
-      "time_s": 2579
     }
   ]
 }
