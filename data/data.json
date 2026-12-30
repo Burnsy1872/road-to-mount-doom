@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T12:50:31+00:00",
+  "generated_at": "2026-12-30T22:58:18+00:00",
   "source": "strava",
   "athlete": {
     "name": ""
@@ -11,7 +11,7 @@
   "journey": {
     "start": "2026-11-17",
     "goal_km": 2863.0,
-    "km": 319.0
+    "km": 353.3
   },
   "totals": {
     "foot": {
@@ -21,16 +21,16 @@
       "time_s": 1031973
     },
     "wheel": {
-      "activities": 101,
-      "km": 2230.0,
-      "elev_m": 17548,
-      "time_s": 322366
+      "activities": 102,
+      "km": 2264.3,
+      "elev_m": 17705,
+      "time_s": 326496
     },
     "all": {
-      "activities": 525,
-      "km": 5034.7,
-      "elev_m": 28136,
-      "time_s": 1354339,
+      "activities": 526,
+      "km": 5069.0,
+      "elev_m": 28293,
+      "time_s": 1358469,
       "active_days": 504
     }
   },
@@ -38,16 +38,16 @@
     "week": {
       "start": "2026-12-28",
       "foot_km": 12.3,
-      "wheel_km": 0.0,
+      "wheel_km": 34.3,
       "foot_elev_m": 0.0,
-      "wheel_elev_m": 0.0,
+      "wheel_elev_m": 157.0,
       "foot_time_s": 4270,
-      "wheel_time_s": 0
+      "wheel_time_s": 4130
     },
     "month": {
       "start": "2026-12-01",
       "foot_km": 70.2,
-      "wheel_km": 148.2
+      "wheel_km": 182.5
     }
   },
   "goals": {
@@ -189,9 +189,9 @@
     {
       "start": "2026-12-28",
       "foot_km": 12.3,
-      "wheel_km": 0.0,
-      "elev_m": 0,
-      "time_s": 4270
+      "wheel_km": 34.3,
+      "elev_m": 157,
+      "time_s": 8400
     }
   ],
   "activities": [
@@ -204,6 +204,16 @@
       "km": 7.197,
       "elev_m": 0,
       "time_s": 2741
+    },
+    {
+      "id": 21525846170,
+      "name": "Evening Ride",
+      "type": "VirtualRide",
+      "sport": "wheel",
+      "date": "2026-12-30",
+      "km": 34.288,
+      "elev_m": 157,
+      "time_s": 4130
     },
     {
       "id": 21512436519,
@@ -324,16 +334,6 @@
       "km": 20.057,
       "elev_m": 106,
       "time_s": 2372
-    },
-    {
-      "id": 21240546137,
-      "name": "Afternoon Run",
-      "type": "Run",
-      "sport": "foot",
-      "date": "2026-12-05",
-      "km": 5.006,
-      "elev_m": 35,
-      "time_s": 1875
     }
   ]
 }
