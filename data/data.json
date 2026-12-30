@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-29T22:51:49+00:00",
+  "generated_at": "2026-12-30T12:50:31+00:00",
   "source": "strava",
   "athlete": {
     "name": ""
   },
   "quote": {
-    "text": "The world is indeed full of peril, and in it there are many dark places.",
-    "author": "Haldir"
+    "text": "Not all those who wander are lost.",
+    "author": "J.R.R. Tolkien"
   },
   "journey": {
     "start": "2026-11-17",
     "goal_km": 2863.0,
-    "km": 311.8
+    "km": 319.0
   },
   "totals": {
     "foot": {
-      "activities": 423,
-      "km": 2797.5,
+      "activities": 424,
+      "km": 2804.7,
       "elev_m": 10588,
-      "time_s": 1029232
+      "time_s": 1031973
     },
     "wheel": {
       "activities": 101,
@@ -27,26 +27,26 @@
       "time_s": 322366
     },
     "all": {
-      "activities": 524,
-      "km": 5027.5,
+      "activities": 525,
+      "km": 5034.7,
       "elev_m": 28136,
-      "time_s": 1351598,
-      "active_days": 503
+      "time_s": 1354339,
+      "active_days": 504
     }
   },
   "periods": {
     "week": {
       "start": "2026-12-28",
-      "foot_km": 5.1,
+      "foot_km": 12.3,
       "wheel_km": 0.0,
       "foot_elev_m": 0.0,
       "wheel_elev_m": 0.0,
-      "foot_time_s": 1529,
+      "foot_time_s": 4270,
       "wheel_time_s": 0
     },
     "month": {
       "start": "2026-12-01",
-      "foot_km": 63.0,
+      "foot_km": 70.2,
       "wheel_km": 148.2
     }
   },
@@ -104,7 +104,7 @@
     }
   ],
   "streak": {
-    "current": 1,
+    "current": 2,
     "longest": 5,
     "longest_end": "2023-05-30"
   },
@@ -188,13 +188,23 @@
     },
     {
       "start": "2026-12-28",
-      "foot_km": 5.1,
+      "foot_km": 12.3,
       "wheel_km": 0.0,
       "elev_m": 0,
-      "time_s": 1529
+      "time_s": 4270
     }
   ],
   "activities": [
+    {
+      "id": 21521290308,
+      "name": "Zwift - Two Bridges Loop Run in Watopia",
+      "type": "VirtualRun",
+      "sport": "foot",
+      "date": "2026-12-30",
+      "km": 7.197,
+      "elev_m": 0,
+      "time_s": 2741
+    },
     {
       "id": 21512436519,
       "name": "Zwift - Lightning Lap Run in Watopia",
@@ -324,16 +334,6 @@
       "km": 5.006,
       "elev_m": 35,
       "time_s": 1875
-    },
-    {
-      "id": 21230153061,
-      "name": "Zwift - Clarence Drive in Video",
-      "type": "VirtualRide",
-      "sport": "wheel",
-      "date": "2026-12-04",
-      "km": 16.827,
-      "elev_m": 188,
-      "time_s": 2047
     }
   ]
 }
