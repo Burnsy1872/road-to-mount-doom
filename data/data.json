@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T13:06:40+00:00",
+  "generated_at": "2026-12-31T22:52:20+00:00",
   "source": "strava",
   "athlete": {
     "name": ""
@@ -11,7 +11,7 @@
   "journey": {
     "start": "2026-11-17",
     "goal_km": 2863.0,
-    "km": 353.3
+    "km": 373.6
   },
   "totals": {
     "foot": {
@@ -21,33 +21,33 @@
       "time_s": 1031973
     },
     "wheel": {
-      "activities": 102,
-      "km": 2264.3,
-      "elev_m": 17705,
-      "time_s": 326496
+      "activities": 103,
+      "km": 2284.6,
+      "elev_m": 17717,
+      "time_s": 328869
     },
     "all": {
-      "activities": 526,
-      "km": 5069.0,
-      "elev_m": 28293,
-      "time_s": 1358469,
-      "active_days": 504
+      "activities": 527,
+      "km": 5089.3,
+      "elev_m": 28305,
+      "time_s": 1360842,
+      "active_days": 505
     }
   },
   "periods": {
     "week": {
       "start": "2026-12-28",
       "foot_km": 12.3,
-      "wheel_km": 34.3,
+      "wheel_km": 54.6,
       "foot_elev_m": 0.0,
-      "wheel_elev_m": 157.0,
+      "wheel_elev_m": 169.0,
       "foot_time_s": 4270,
-      "wheel_time_s": 4130
+      "wheel_time_s": 6503
     },
     "month": {
       "start": "2026-12-01",
       "foot_km": 70.2,
-      "wheel_km": 182.5
+      "wheel_km": 202.8
     }
   },
   "goals": {
@@ -104,7 +104,7 @@
     }
   ],
   "streak": {
-    "current": 2,
+    "current": 3,
     "longest": 5,
     "longest_end": "2023-05-30"
   },
@@ -189,12 +189,22 @@
     {
       "start": "2026-12-28",
       "foot_km": 12.3,
-      "wheel_km": 34.3,
-      "elev_m": 157,
-      "time_s": 8400
+      "wheel_km": 54.6,
+      "elev_m": 169,
+      "time_s": 10773
     }
   ],
   "activities": [
+    {
+      "id": 21538382993,
+      "name": "Evening Ride",
+      "type": "VirtualRide",
+      "sport": "wheel",
+      "date": "2026-12-31",
+      "km": 20.302,
+      "elev_m": 12,
+      "time_s": 2373
+    },
     {
       "id": 21521290308,
       "name": "Zwift - Two Bridges Loop Run in Watopia",
@@ -324,16 +334,6 @@
       "km": 6.075,
       "elev_m": 0,
       "time_s": 2194
-    },
-    {
-      "id": 21254513400,
-      "name": "Zwift - California Dreamin' in Watopia",
-      "type": "VirtualRide",
-      "sport": "wheel",
-      "date": "2026-12-06",
-      "km": 20.057,
-      "elev_m": 106,
-      "time_s": 2372
     }
   ]
 }
