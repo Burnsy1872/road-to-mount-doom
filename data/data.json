@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T22:52:20+00:00",
+  "generated_at": "2027-01-01T13:39:45+00:00",
   "source": "strava",
   "athlete": {
     "name": ""
@@ -45,14 +45,14 @@
       "wheel_time_s": 6503
     },
     "month": {
-      "start": "2026-12-01",
-      "foot_km": 70.2,
-      "wheel_km": 202.8
+      "start": "2027-01-01",
+      "foot_km": 0.0,
+      "wheel_km": 0.0
     }
   },
   "goals": {
     "month": {
-      "foot_km": 100.0,
+      "foot_km": 70.0,
       "wheel_km": 200.0
     }
   },
